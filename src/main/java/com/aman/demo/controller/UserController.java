@@ -4,6 +4,7 @@ import com.aman.demo.Service.UserService;
 import com.aman.demo.dto.ApiResponse;
 import com.aman.demo.dto.UserRequestDTO;
 import com.aman.demo.dto.UserResponseDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,7 +49,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<UserResponseDTO>> createUser(@RequestBody UserRequestDTO dto) {
+    public ResponseEntity<ApiResponse<UserResponseDTO>> createUser(@Valid @RequestBody UserRequestDTO dto) {
 
         UserResponseDTO user = service.createUser(dto);
 

@@ -3,15 +3,17 @@ package com.aman.demo.mapper;
 import com.aman.demo.dto.UserRequestDTO;
 import com.aman.demo.dto.UserResponseDTO;
 import com.aman.demo.entity.User;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deletedAt", ignore = true)
 
     User toEntity(UserRequestDTO dto);
 
