@@ -2,13 +2,13 @@ package com.aman.demo.controller;
 
 import com.aman.demo.Service.UserService;
 import com.aman.demo.dto.ApiResponse;
+import com.aman.demo.dto.PageResponse;
 import com.aman.demo.dto.UserRequestDTO;
 import com.aman.demo.dto.UserResponseDTO;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/users")
@@ -35,11 +35,17 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<UserResponseDTO>>> getUsers() {
+    public ResponseEntity<ApiResponse<PageResponse<UserResponseDTO>>> getUsers(
+            @RequestParam(required = false) String name,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
 
-        List<UserResponseDTO> users = service.getAllUsers();
+        PageResponse<UserResponseDTO> users = service.getAllUsers(name, page, size, sortBy, direction);
 
-        ApiResponse<List<UserResponseDTO>> response = new ApiResponse<>(
+        ApiResponse<PageResponse<UserResponseDTO>> response = new ApiResponse<>(
                 true,
                 "Users fetched successfully",
                 users
