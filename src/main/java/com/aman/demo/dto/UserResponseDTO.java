@@ -1,3 +1,5 @@
 package com.aman.demo.dto;
 
-public record UserResponseDTO(Long id, String name) {}
+import java.time.LocalDateTime;
+
+public record UserResponseDTO(Long id, String name, LocalDateTime createdAt, LocalDateTime updatedAt) {}
